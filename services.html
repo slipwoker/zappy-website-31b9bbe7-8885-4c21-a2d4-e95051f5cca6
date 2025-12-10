@@ -1,0 +1,603 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="שירותי serato dj pro מקצועיים לחתונות, אירועים עסקיים ומסיבות. DJ Valros מביא את הטכנולוגיה המתקדמת ביותר לאירוע שלכם.">
+<meta name="keywords" content="serato dj pro, armin van buuren, pioneer dj ddj flx6, virtual dj, שירותי DJ">
+<title>שירותי serato dj pro מקצועיים — DJ Valros</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512x512.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<style>
+/* Zappy Attribution Header Styles */
+.zappy-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: white;
+  box-shadow: 0px 4px 19px 0px rgba(0,0,0,0.04);
+  padding: 16px 10px;
+  text-align: center;
+  font-family: 'Nunito', sans-serif;
+  font-size: 16px;
+  color: #4a4a4a;
+  line-height: 21px;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 21px;
+  direction: ltr !important;
+  unicode-bidi: isolate;
+}
+
+    .zappy-header p {
+      margin: 0;
+      padding: 0;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 21px;
+      white-space: nowrap;
+      display: inline-block;
+      vertical-align: baseline;
+      margin-bottom: 0 !important;
+      direction: ltr !important;
+    }
+
+.zappy-header .zappy-link {
+  font-weight: 700;
+  color: #4a4a4a;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.zappy-header .zappy-link:hover {
+  opacity: 0.7;
+}</style>
+    <!-- Cookie Consent -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.css" />
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.umd.js"></script>
+    <!-- Mickidum Accessibility Toolbar -->
+    <script src="https://cdn.jsdelivr.net/gh/mickidum/acc_toolbar/acctoolbar/acctoolbar.min.js"></script>
+<!-- Zappy Analytics -->
+<script>
+(function() {
+  'use strict';
+  
+  // Configuration
+  var config = {
+    websiteId: '31b9bbe7-8885-4c21-a2d4-e95051f5cca6',
+    apiUrl: 'https://api.zappy5.com/api/analytics/track',
+    sessionDuration: 30 * 60 * 1000, // 30 minutes
+    visitorDuration: 30 * 24 * 60 * 60 * 1000, // 30 days
+    trackPageViews: true,
+    trackClicks: true,
+    trackFormSubmissions: true
+  };
+  
+  // Generate or retrieve persistent visitor ID (30 days)
+  function getVisitorId() {
+    var visitorKey = 'zappy_visitor_' + config.websiteId;
+    var visitor = null;
+    
+    try {
+      visitor = localStorage.getItem(visitorKey);
+      if (visitor) {
+        var visitorData = JSON.parse(visitor);
+        var now = Date.now();
+        
+        // Check if visitor ID is still valid (30 days)
+        if (now - visitorData.created < config.visitorDuration) {
+          // Update last seen timestamp
+          visitorData.lastSeen = now;
+          localStorage.setItem(visitorKey, JSON.stringify(visitorData));
+          return visitorData.id;
+        }
+      }
+    } catch (e) {
+      console.warn('Zappy Analytics: LocalStorage not available');
+    }
+    
+    // Generate new visitor ID
+    var newVisitorId = 'zv_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+    
+    try {
+      localStorage.setItem(visitorKey, JSON.stringify({
+        id: newVisitorId,
+        created: Date.now(),
+        lastSeen: Date.now()
+      }));
+    } catch (e) {
+      // Continue without local storage
+    }
+    
+    return newVisitorId;
+  }
+  
+  // Generate or retrieve session ID (30 minutes)
+  function getSessionId() {
+    var sessionKey = 'zappy_session_' + config.websiteId;
+    var session = null;
+    
+    try {
+      session = sessionStorage.getItem(sessionKey);
+      if (session) {
+        var sessionData = JSON.parse(session);
+        var now = Date.now();
+        
+        // Check if session is still valid
+        if (now - sessionData.timestamp < config.sessionDuration) {
+          // Update timestamp
+          sessionData.timestamp = now;
+          sessionStorage.setItem(sessionKey, JSON.stringify(sessionData));
+          return sessionData.id;
+        }
+      }
+    } catch (e) {
+      console.warn('Zappy Analytics: SessionStorage not available');
+    }
+    
+    // Generate new session ID
+    var newSessionId = 'zs_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+    
+    try {
+      sessionStorage.setItem(sessionKey, JSON.stringify({
+        id: newSessionId,
+        timestamp: Date.now()
+      }));
+    } catch (e) {
+      // Continue without session storage
+    }
+    
+    return newSessionId;
+  }
+  
+  var visitorId = getVisitorId();
+  var sessionId = getSessionId();
+  
+  // Track an event
+  function trackEvent(eventType, data) {
+    data = data || {};
+    
+    var eventData = {
+      website_id: config.websiteId,
+      event_type: eventType,
+      page_path: window.location.pathname,
+      referrer: document.referrer || 'direct',
+      visitor_id: visitorId,
+      session_id: sessionId,
+      metadata: data
+    };
+    
+    // Use sendBeacon if available (better for page unload events)
+    if (navigator.sendBeacon) {
+      var blob = new Blob([JSON.stringify(eventData)], { type: 'application/json' });
+      navigator.sendBeacon(config.apiUrl, blob);
+    } else {
+      // Fallback to fetch
+      fetch(config.apiUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(eventData),
+        keepalive: true
+      }).catch(function(error) {
+        console.warn('Zappy Analytics: Failed to track event', error);
+      });
+    }
+  }
+  
+  // Track page view
+  if (config.trackPageViews) {
+    trackEvent('pageview', {
+      title: document.title,
+      url: window.location.href
+    });
+  }
+  
+  // Track clicks on important elements
+  if (config.trackClicks) {
+    document.addEventListener('click', function(e) {
+      var target = e.target;
+      
+      // Track button clicks (counted as actions)
+      if (target.tagName === 'BUTTON' || target.closest('button')) {
+        var button = target.tagName === 'BUTTON' ? target : target.closest('button');
+        trackEvent('click', {
+          element: 'button',
+          text: button.textContent.trim().substring(0, 100),
+          id: button.id || null,
+          class: button.className || null
+        });
+      }
+      
+      // Track link clicks (navigation - not counted as actions)
+      else if (target.tagName === 'A' || target.closest('a')) {
+        var link = target.tagName === 'A' ? target : target.closest('a');
+        trackEvent('navigation', {
+          element: 'link',
+          text: link.textContent.trim().substring(0, 100),
+          href: link.href,
+          external: link.hostname !== window.location.hostname
+        });
+      }
+    }, true);
+  }
+  
+  // Track form submissions
+  if (config.trackFormSubmissions) {
+    document.addEventListener('submit', function(e) {
+      var form = e.target;
+      
+      trackEvent('form_submit', {
+        form_id: form.id || null,
+        form_name: form.name || null,
+        form_action: form.action || null,
+        form_method: form.method || 'GET'
+      });
+    }, true);
+  }
+  
+  // Track time on page (send on page unload)
+  var pageLoadTime = Date.now();
+  
+  window.addEventListener('beforeunload', function() {
+    var timeOnPage = Math.floor((Date.now() - pageLoadTime) / 1000); // in seconds
+    
+    trackEvent('page_unload', {
+      time_on_page: timeOnPage,
+      page_path: window.location.pathname
+    });
+  });
+  
+  // Expose tracking function globally for custom events
+  window.zappyAnalytics = {
+    track: trackEvent,
+    getVisitorId: function() { return visitorId; },
+    getSessionId: function() { return sessionId; }
+  };
+  
+})();
+</script>
+<!-- End Zappy Analytics -->
+
+    <style id="zappy-mobile-submenu-styles">
+      /* Mobile submenu accordion styles */
+      @media (max-width: 768px) {
+        .nav-menu .sub-menu, nav .sub-menu, .navbar .sub-menu, #navMenu .sub-menu {
+          position: static !important;
+          transform: none !important;
+          box-shadow: none !important;
+          background: transparent !important;
+          margin-top: 0 !important;
+          max-height: 0;
+          overflow: hidden;
+          opacity: 0;
+          visibility: hidden;
+          transition: max-height 0.3s ease, opacity 0.3s ease, visibility 0.3s ease, padding 0.3s ease;
+          padding: 0 !important;
+          border-radius: 0 !important;
+        }
+        .sub-menu.mobile-expanded {
+          max-height: 500px !important;
+          opacity: 1 !important;
+          visibility: visible !important;
+          padding: 8px 0 8px 16px !important;
+        }
+        [dir="rtl"] .sub-menu.mobile-expanded, html[lang="he"] .sub-menu.mobile-expanded, html[lang="ar"] .sub-menu.mobile-expanded {
+          padding: 8px 16px 8px 0 !important;
+        }
+        .nav-menu li:hover > .sub-menu, nav li:hover > .sub-menu, .navbar li:hover > .sub-menu, #navMenu li:hover > .sub-menu {
+          opacity: 0; visibility: hidden; pointer-events: none;
+        }
+        .nav-menu li > .sub-menu.mobile-expanded, nav li > .sub-menu.mobile-expanded, .navbar li > .sub-menu.mobile-expanded, #navMenu li > .sub-menu.mobile-expanded {
+          opacity: 1 !important; visibility: visible !important; pointer-events: auto !important;
+        }
+        .nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu) {
+          display: flex !important; flex-wrap: wrap !important; align-items: center !important;
+        }
+        .nav-menu li:has(.sub-menu) > a, nav li:has(.sub-menu) > a, .navbar li:has(.sub-menu) > a, #navMenu li:has(.sub-menu) > a {
+          flex: 1 !important;
+        }
+        .mobile-submenu-toggle {
+          display: flex !important; align-items: center !important; justify-content: center !important;
+          width: 44px !important; height: 44px !important; background: transparent !important;
+          border: none !important; cursor: pointer !important; padding: 0 !important; margin: 0 !important;
+          flex-shrink: 0 !important; -webkit-tap-highlight-color: transparent;
+        }
+        .mobile-submenu-toggle::after {
+          content: '' !important; display: block !important; width: 0 !important; height: 0 !important;
+          border-left: 6px solid transparent !important; border-right: 6px solid transparent !important;
+          border-top: 7px solid currentColor !important; transition: transform 0.3s ease !important;
+        }
+        .mobile-submenu-toggle.expanded::after { transform: rotate(180deg) !important; }
+        .nav-menu li:has(.sub-menu) > .sub-menu, nav li:has(.sub-menu) > .sub-menu, .navbar li:has(.sub-menu) > .sub-menu, #navMenu li:has(.sub-menu) > .sub-menu {
+          flex-basis: 100% !important; width: 100% !important;
+        }
+        .sub-menu a { padding: 10px 0 !important; display: block !important; font-size: 14px !important; }
+        .sub-menu a:hover { background-color: transparent !important; }
+      }
+      @media (min-width: 769px) { .mobile-submenu-toggle { display: none !important; } }
+    </style>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<!-- Zappy Attribution Header -->
+<div id="zappy-attribution-header" class="zappy-header" style="display: none;">
+  <p>Happily created by&nbsp;<a href="https://zappy5.com" target="_blank" rel="noopener noreferrer" class="zappy-link">Zappy</a></p>
+</div>
+<nav class="navbar" id="navbar">
+<div class="container nav-container">
+<div class="nav-brand">
+<a href="/" class="logo-link">
+<img src="/assets/dj-valros-logo.webp" alt="DJ Valros" class="logo" />
+</a>
+</div>
+<button class="mobile-toggle" id="mobileToggle" aria-label="תפריט">
+<svg class="hamburger-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+<path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+</svg>
+<svg class="close-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" style="display: none;">
+<path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+</svg>
+</button>
+<button class="phone-header-btn" aria-label="התקשרו אלינו">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+</svg>
+</button>
+<ul class="nav-menu" id="navMenu">
+<li><a href="/services">שירותים</a></li>
+<li><a href="/about">אודות</a></li>
+</ul>
+<div class="nav-cta-container">
+<li class="nav-cta-item">
+<a href="/contact" class="nav-cta-btn">צור קשר</a>
+</li>
+</div>
+</div>
+</nav>
+<section class="page-header">
+<div class="container">
+<h1>שירותי serato dj pro מקצועיים לכל סוגי האירועים</h1>
+<h3>מוזיקה מותאמת אישית עם הטכנולוגיה המתקדמת ביותר</h3>
+</div>
+</section>
+<section class="services-main">
+<div class="container">
+<p class="services-intro">DJ Valros מציע מגוון רחב של שירותי DJ מקצועיים לכל סוגי האירועים. עם ציוד מתקדם כולל serato dj pro, pioneer dj ddj flx6 ו-virtual dj, אנחנו יוצרים חוויה מוזיקלית בלתי נשכחת שמותאמת בדיוק לצרכים שלכם. הגישה שלנו מושפעת מאמנים מובילים כמו armin van buuren, ואנחנו מביאים את אותה רמה של מקצועיות ואנרגיה לכל אירוע.</p>
+<div class="services-grid">
+<div class="service-card-full">
+<img data-placeholder="service-5" data-context="DJ performing at romantic wedding ceremony with elegant lighting and happy couple" src="/assets/dj-valros-service-service-5.webp" alt="DJ מנגן בחתונה רומנטית" class="service-img">
+<div class="service-card-content">
+<h2>חתונות ואירועי חינה</h2>
+<p>החתונה שלכם היא אחד האירועים החשובים ביותר בחיים, ואנחנו כאן כדי להפוך אותה למושלמת. עם serato dj pro ו-pioneer dj ddj flx6, אנחנו יוצרים מיקסים חלקים ומקצועיים שמתאימים בדיוק לאווירה שאתם רוצים ליצור. בין אם זה מוזיקה רומנטית לטקס, מוזיקה אנרגטית לריקודים, או משהו ביניהם - אנחנו מתאימים את המוזיקה לכל רגע.</p>
+<p>הניסיון שלנו בחתונות כולל עבודה עם מארגני חתונות מקצועיים, והבנה עמוקה של איך ליצור את הזרימה המושלמת של האירוע. אנחנו משתמשים בטכניקות של armin van buuren כדי ליצור מעברים חלקים בין סגנונות מוזיקליים שונים, ומבטיחים שכל האורחים ימצאו משהו שיאהבו.</p>
+<ul class="service-features">
+<li><i class="fas fa-music"></i> מוזיקה מותאמת אישית לכל שלב בחתונה</li>
+<li><i class="fas fa-microphone"></i> ציוד הגברה מקצועי לטקס ולמסיבה</li>
+<li><i class="fas fa-lightbulb"></i> תאורה דרמטית ליצירת אווירה מיוחדת</li>
+<li><i class="fas fa-headphones"></i> פגישת תכנון מוזיקלי מפורטת לפני האירוע</li>
+</ul>
+</div>
+</div>
+<div class="service-card-full">
+<img data-placeholder="service-6" data-context="DJ performing at corporate business event with professional lighting and networking crowd" src="/assets/dj-valros-service-service-6.webp" alt="DJ באירוע עסקי מקצועי" class="service-img">
+<div class="service-card-content">
+<h2>אירועים עסקיים וכנסים</h2>
+<p>אירועים עסקיים דורשים גישה מקצועית ומותאמת. עם virtual dj ו-serato dj pro, אנחנו יכולים ליצור את האווירה המדויקת שמתאימה לאירוע העסקי שלכם - בין אם זה כנס רשמי, סמינר, מסיבת חברה, או אירוע השקה. אנחנו מבינים שהמוזיקה באירועים עסקיים צריכה לתמוך במטרות האירוע ולא להסיח את הדעת.</p>
+<p>הניסיון שלנו כולל עבודה עם חברות מובילות וארגונים גדולים, ואנחנו יודעים איך ליצור את האיזון המושלם בין מוזיקת רקע נעימה לבין מוזיקה אנרגטית למסיבה אחרי האירוע. עם ציוד מתקדם כולל pioneer dj ddj flx6, אנחנו מבטיחים איכות שמע מעולה שמתאימה לסטנדרטים המקצועיים הגבוהים ביותר.</p>
+<ul class="service-features">
+<li><i class="fas fa-briefcase"></i> מוזיקה מקצועית ומותאמת לאירועים עסקיים</li>
+<li><i class="fas fa-volume-up"></i> ציוד הגברה איכותי לאולמות גדולים</li>
+<li><i class="fas fa-clock"></i> גמישות בזמנים ובתכנון האירוע</li>
+<li><i class="fas fa-user-tie"></i> התנהגות מקצועית והתאמה לקוד הלבוש</li>
+</ul>
+</div>
+</div>
+<div class="service-card-full">
+<img data-placeholder="service-7" data-context="DJ performing at energetic nightclub party with laser lights and dancing crowd" src="/assets/dj-valros-service-service-7.webp" alt="DJ במסיבה אנרגטית עם תאורה" class="service-img">
+<div class="service-card-content">
+<h2>מסיבות ומועדונים</h2>
+<p>אם אתם מחפשים אנרגיה גבוהה ומוזיקה שמרימה את הקהל, הגעתם למקום הנכון. עם ההשראה מאמנים כמו armin van buuren, אנחנו יוצרים חוויית מסיבה בלתי נשכחת שתגרום לכולם לרקוד. עם serato dj pro ו-pioneer dj ddj flx6, אנחנו יכולים לערבב סגנונות מוזיקליים שונים בזמן אמת ולהתאים את המוזיקה לתגובות הקהל.</p>
+<p>הניסיון שלנו במועדונים ובמסיבות פרטיות כולל עבודה עם קהלים מכל הגילאים והסגנונות. אנחנו יודעים איך לקרוא את הקהל ולבנות את האנרגיה לאורך הלילה, מתחילת המסיבה ועד לשיא בסוף. עם virtual dj כחלק מהכלים שלנו, אנחנו יכולים ליצור אפקטים מיוחדים ומעברים יצירתיים שמוסיפים ממד נוסף למוזיקה.</p>
+<ul class="service-features">
+<li><i class="fas fa-fire"></i> מוזיקה אנרגטית שמרימה את הקהל</li>
+<li><i class="fas fa-compact-disc"></i> מיקסים חלקים ומקצועיים עם serato dj pro</li>
+<li><i class="fas fa-star"></i> אפקטים מיוחדים ותאורה דרמטית</li>
+<li><i class="fas fa-users"></i> יכולת לקרוא את הקהל ולהתאים את המוזיקה</li>
+</ul>
+</div>
+</div>
+<div class="service-card-full">
+<img data-placeholder="service-8" data-context="DJ performing at private house party with intimate lighting and friends celebrating" src="/assets/dj-valros-service-service-8.webp" alt="DJ במסיבה פרטית אינטימית" class="service-img">
+<div class="service-card-content">
+<h2>מסיבות פרטיות וימי הולדת</h2>
+<p>מסיבות פרטיות הן הזדמנות ליצור חוויה אינטימית ומיוחדת לאורחים שלכם. בין אם זה יום הולדת עגול, מסיבת סיום, או סתם מסיבה עם חברים - אנחנו יודעים איך ליצור את האווירה המושלמת. עם virtual dj ו-serato dj pro, אנחנו יכולים להתאים את המוזיקה בדיוק לטעם המוזיקלי שלכם ושל האורחים.</p>
+<p>הגישה שלנו למסיבות פרטיות היא אישית ומותאמת. אנחנו נפגש איתכם לפני האירוע כדי להבין בדיוק מה אתם מחפשים, ונכין פלייליסט מותאם אישית שכולל את השירים האהובים עליכם. עם ציוד מקצועי כולל pioneer dj ddj flx6, אנחנו מבטיחים איכות שמע מעולה גם במסיבות קטנות יותר.</p>
+<ul class="service-features">
+<li><i class="fas fa-heart"></i> מוזיקה מותאמת אישית לטעם שלכם</li>
+<li><i class="fas fa-home"></i> ציוד מתאים לכל גודל של מסיבה</li>
+<li><i class="fas fa-gift"></i> גמישות בתכנון ובבקשות מיוחדות</li>
+<li><i class="fas fa-smile"></i> אווירה נעימה ומקצועית</li>
+</ul>
+</div>
+</div>
+<div class="service-card-full">
+<img data-placeholder="service-9" data-context="DJ performing at outdoor music festival with large stage and crowd" src="/assets/dj-valros-service-service-9.webp" alt="DJ בפסטיבל מוזיקה חיצוני" class="service-img">
+<div class="service-card-content">
+<h2>פסטיבלים ואירועים חיצוניים</h2>
+<p>פסטיבלים ואירועים חיצוניים דורשים ניסיון מיוחד וציוד מתאים. עם ההשראה מהופעות של armin van buuren בפסטיבלים בינלאומיים, אנחנו יודעים איך ליצור חוויה מוזיקלית שמתאימה לקהל גדול ולסביבה חיצונית. עם serato dj pro ו-pioneer dj ddj flx6, אנחנו יכולים לספק ביצועים מקצועיים שמתאימים לסטנדרטים הגבוהים ביותר.</p>
+<p>הניסיון שלנו בפסטיבלים כולל עבודה עם מערכות הגברה גדולות, תאורה מורכבת, ותיאום עם צוותים טכניים. אנחנו מבינים את האתגרים הייחודיים של אירועים חיצוניים ויודעים איך להתמודד עם תנאי מזג אויר משתנים וסביבות שונות. עם virtual dj, אנחנו יכולים ליצור סטים ייחודיים שמתאימים בדיוק לאופי הפסטיבל.</p>
+<ul class="service-features">
+<li><i class="fas fa-mountain"></i> ניסיון בהופעות חיצוניות ופסטיבלים</li>
+<li><i class="fas fa-plug"></i> ציוד מתאים לאירועים גדולים</li>
+<li><i class="fas fa-cloud-sun"></i> יכולת להתמודד עם תנאי מזג אויר משתנים</li>
+<li><i class="fas fa-trophy"></i> ביצועים ברמה של פסטיבלים בינלאומיים</li>
+</ul>
+</div>
+</div>
+<div class="service-card-full">
+<img data-placeholder="service-10" data-context="DJ teaching music production workshop with students using DJ equipment" src="/assets/dj-valros-service-service-10.webp" alt="DJ מלמד סדנת הפקת מוזיקה" class="service-img">
+<div class="service-card-content">
+<h2>סדנאות והדרכות DJ</h2>
+<p>מעבר להופעות, אנחנו גם מציעים סדנאות והדרכות למי שרוצה ללמוד את האומנות של DJ. בין אם אתם מתחילים או DJ מנוסה שרוצה לשפר את הכישורים, אנחנו יכולים ללמד אתכם את הטכניקות המתקדמות ביותר עם serato dj pro, pioneer dj ddj flx6 ו-virtual dj.</p>
+<p>הסדנאות שלנו כוללים הדרכה מעשית על הציוד, טכניקות ערבוב מתקדמות, והבנה של איך לקרוא קהל ולבנות סט מוזיקלי. אנחנו משתפים את הניסיון שלנו מהופעות אינספור ומלמדים את העקרונות שלמדנו מאמנים גדולים כמו armin van buuren.</p>
+<ul class="service-features">
+<li><i class="fas fa-graduation-cap"></i> הדרכה מעשית על ציוד מקצועי</li>
+<li><i class="fas fa-book"></i> לימוד טכניקות ערבוב מתקדמות</li>
+<li><i class="fas fa-chalkboard-teacher"></i> סדנאות קבוצתיות או פרטיות</li>
+<li><i class="fas fa-certificate"></i> ניסיון מעשי והכנה להופעות</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="services-cta">
+<div class="container">
+<h2>מוכנים להזמין את DJ Valros?</h2>
+<p>צרו איתנו קשר עוד היום ונדבר על האירוע שלכם</p>
+<a href="/contact" class="btn-primary">בואו נתחיל</a>
+</div>
+</section>
+<a href="https://wa.me/[whatsapp_handle]" target="_blank" class="whatsapp-float" aria-label="WhatsApp" rel="noopener noreferrer">
+<i class="fab fa-whatsapp"></i>
+</a>
+
+    <!-- Legal Footer -->
+    <footer class="legal-footer">
+      <div class="container">
+        <div class="footer-main">
+          <div class="all-rights-reserved">
+            <p>© 2025 DJ Valros. כל הזכויות שמורות.</p>
+          </div>
+          <div class="footer-social"><a href="https://facebook.com/[facebook_handle]" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+<a href="https://instagram.com/[instagram_handle]" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+<a href="https://wa.me/[whatsapp_handle]" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a></div>
+          <div class="footer-legal">
+            <a href="/privacy" aria-label="מדיניות פרטיות">
+              מדיניות פרטיות
+            </a>
+            <span class="separator">|</span>
+            <a href="/accessibility" aria-label="נגישות">
+              נגישות
+            </a>
+            <span class="separator">|</span>
+            <a href="/terms" aria-label="תנאי שימוש">
+              תנאי שימוש
+            </a>
+          </div>
+        </div>
+        <div class="zappy-attribution">
+          <p>נוצר באמצעות&nbsp;<a href="https://zappy5.com" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">Zappy</a></p>
+        </div>
+      </div>
+    </footer>
+
+
+<!-- Zappy Attribution Header Script -->
+<script>
+(function() {
+  var websiteId = '31b9bbe7-8885-4c21-a2d4-e95051f5cca6';
+  
+  // Don't show header in preview mode
+  var currentUrl = window.location.href;
+  var isPreview = currentUrl.includes('/preview/') || 
+                  currentUrl.includes('/preview-fullscreen/') || 
+                  currentUrl.includes('localhost:5001') ||
+                  currentUrl.includes('localhost:3000');
+  
+  if (isPreview) {
+    return; // Exit early in preview mode
+  }
+  
+  fetch('https://api.zappy5.com/api/website/' + websiteId + '/tier')
+    .then(function(response) { return response.json(); })
+    .then(function(data) {
+      if (data.showAttribution) {
+        var header = document.getElementById('zappy-attribution-header');
+        if (header) {
+          // Use dynamic announcement content if available
+          if (data.announcement && data.announcement.html) {
+            header.innerHTML = data.announcement.html;
+          }
+          // Apply fixed positioning styles inline (works for existing sites too)
+          header.style.cssText = 'position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important; width: 100% !important; z-index: 99999 !important; display: flex !important; justify-content: center !important; align-items: center !important; text-align: center !important; box-sizing: border-box !important;';
+          // Fix child elements that might have position: fixed from old CSS
+          var children = header.querySelectorAll('*');
+          for (var i = 0; i < children.length; i++) {
+            children[i].style.position = 'static';
+          }
+          // Get header height
+          var headerHeight = header.offsetHeight;
+          // Find and fix navbar to be fixed as well (prevents gap at top of page)
+          var navSelectors = ['nav', '.navbar', '.nav'];
+          var navbar = null;
+          for (var j = 0; j < navSelectors.length; j++) {
+            navbar = document.querySelector(navSelectors[j]);
+            if (navbar && navbar.id !== 'zappy-attribution-header') break;
+            navbar = null;
+          }
+          if (navbar) {
+            var navbarHeight = navbar.offsetHeight;
+            navbar.style.cssText += '; position: fixed !important; top: ' + headerHeight + 'px !important; left: 0 !important; right: 0 !important; width: 100% !important; z-index: 99998 !important;';
+            document.body.style.paddingTop = (headerHeight + navbarHeight) + 'px';
+          } else {
+            document.body.style.paddingTop = headerHeight + 'px';
+          }
+        }
+      }
+    })
+    .catch(function(error) {
+      console.error('Failed to check tier:', error);
+    });
+})();
+</script>
+    <div data-integration="accessibility:toolbar"></div>
+
+    <script id="zappy-mobile-submenu-script">
+    (function() {
+      function initMobileSubmenuToggles() {
+        if (window.innerWidth > 768) {
+          document.querySelectorAll('.mobile-submenu-toggle').forEach(function(btn) { btn.remove(); });
+          document.querySelectorAll('.sub-menu.mobile-expanded').forEach(function(menu) { menu.classList.remove('mobile-expanded'); });
+          return;
+        }
+        var items = document.querySelectorAll('.nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu)');
+        items.forEach(function(li) {
+          if (li.querySelector('.mobile-submenu-toggle')) return;
+          var submenu = li.querySelector('.sub-menu');
+          var parentLink = li.querySelector(':scope > a');
+          if (!submenu || !parentLink) return;
+          var toggleBtn = document.createElement('button');
+          toggleBtn.className = 'mobile-submenu-toggle';
+          toggleBtn.setAttribute('aria-label', 'Toggle submenu');
+          toggleBtn.setAttribute('type', 'button');
+          parentLink.insertAdjacentElement('afterend', toggleBtn);
+          toggleBtn.addEventListener('click', function(e) {
+            e.preventDefault(); e.stopPropagation();
+            document.querySelectorAll('.sub-menu.mobile-expanded').forEach(function(menu) {
+              if (menu !== submenu) { menu.classList.remove('mobile-expanded'); var t = menu.parentElement.querySelector('.mobile-submenu-toggle'); if(t) t.classList.remove('expanded'); }
+            });
+            submenu.classList.toggle('mobile-expanded');
+            toggleBtn.classList.toggle('expanded');
+          });
+        });
+      }
+      if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initMobileSubmenuToggles); }
+      else { initMobileSubmenuToggles(); }
+      var resizeTimer; window.addEventListener('resize', function() { clearTimeout(resizeTimer); resizeTimer = setTimeout(initMobileSubmenuToggles, 250); });
+    })();
+    </script>
+    <script src="/script.js"></script>
+</body></html>

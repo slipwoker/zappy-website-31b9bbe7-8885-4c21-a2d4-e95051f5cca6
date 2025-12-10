@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dj-valros-31b9bbe7.zappy5.app/sitemap.xml
